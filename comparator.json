@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos421.prattSeq_strictMono_and_blockProd_injOn",
+    "Erdos421.jarnik_consecutive_prod_solutions_bound",
+    "Erdos421.pratt_prop_2_3_small_rejected_prime_gaps_o",
+    "Erdos421.pratt_prop_2_2_large_prime_gaps_o",
+    "Erdos421.erdos_421_of_harman_short_intervals",
+    "Erdos421.one_not_mem_range_of_blockProd_injOn",
+    "Erdos421.identity_and_shifted_sequences_not_blockProd_injOn",
+    "Erdos421.pratt_prop_7_1_complement_sqrt_lower_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

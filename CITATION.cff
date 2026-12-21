@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: "Erdos Problem #421 (JSP-000346): Pratt's Greedy Prime-Interval Construction and Elementary Jarnik-Convexity Curve Bound in Lean 4"
+message: "If you use this formalization, please cite it using the metadata from this file."
+type: software
+license: Apache-2.0
+authors:
+  - given-names: Tyler
+    family-names: Wildberger
+    orcid: "https://orcid.org/0009-0004-8896-0539"
+repository-code: "https://github.com/TWildberger/erdos-421-block-products-lean"
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalized mathematics
+  - combinatorial number theory
+  - Erdos problems
+  - natural density
+  - Jarnik theorem
+  - consecutive block products
+abstract: >-
+  Clean-room, sorry-free, native_decide-free, custom-axiom-free stock-Mathlib Lean 4.36.0
+  formalization of Kyle Pratt's proof of Erdos Problem #421 (JSP-000346), unconditionally proving
+  Pratt's greedy prime-interval construction (Proposition 2.1), eliminating Castryck, Cluckers,
+  Dittmann, and Nguyen's 2020 Dimension Growth Conjecture curve point bound via an elementary
+  logarithmic-convexity and Jarnik secant-slope bound to prove Proposition 2.3 unconditionally,
+  proving Pratt's sharp sqrt(N) complement lower bound (Proposition 7.1) unconditionally, and
+  isolating Harman's short-interval prime theorem in [n - n^(1/18), n] (Lemma 3.1) as the sole
+  explicit analytic hypothesis for Proposition 2.2 and the FormalConjectures Erdos #421 target.

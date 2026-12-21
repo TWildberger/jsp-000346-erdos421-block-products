@@ -1,0 +1,185 @@
+version: v0.4
+project:
+  name: >-
+    Erdos Problem #421 (JSP-000346): Pratt's Greedy Prime-Interval Construction, Elementary
+    Jarnik-Convexity Curve Bound, and Short-Interval Prime Reduction
+  description: >-
+    A clean-room, sorry-free, native_decide-free, custom-axiom-free stock-Mathlib Lean 4.36.0
+    formalization of Kyle Pratt's proof of Erdos Problem #421 (JSP-000346; Erdos & Graham 1980,
+    p. 84; Pratt 2026), constructing a strictly increasing positive integer sequence d_0 < d_1 < ...
+    whose consecutive-block products prod_{i in [u, v]} d_i are pairwise distinct on {(u, v) | u <= v}.
+    Proves Sections 2, 4, 5, 6, and 7 of Pratt's paper completely unconditionally — including an
+    original elementary logarithmic second-derivative convexity and Jarnik secant-slope pigeonhole
+    proof (jarnik_consecutive_prod_solutions_bound) that completely eliminates the external uniform
+    Dimension Growth Conjecture dependency (Castryck, Cluckers, Dittmann, and Nguyen, Algebra & Number
+    Theory 14, 2020) and yields unconditional Proposition 2.3 (small rejected prime gaps contribute
+    O(N^(17/18)) = o(N)) as well as unconditional Proposition 7.1 (sharp sqrt(N) complement lower
+    bound). Cleanly isolates Harman's short-interval prime theorem in [n - n^(1/18), n] (Lemma 3.1;
+    Harman 2007, Theorem 9.2) as the sole explicit hypothesis HarmanShortIntervalPrimes with zero
+    custom axioms to derive Proposition 2.2 and the exact FormalConjectures Erdos #421 statement.
+  authors:
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - math.NT
+  - math.CO
+  msc2020:
+  - '11B83'
+  - '11N05'
+  - '11D72'
+  - '68V20'
+sources:
+- title: 'A "digested" proof of Erdos Problem #421'
+  authors:
+  - Kyle Pratt
+  type: preprint
+  relationship: formalizes
+  id: https://www.erdosproblems.com/static/421-Pratt.pdf
+  location: 'erdosproblems.com static exposition (2026), Sections 1-7'
+  note: >-
+    Unconditionally formalizes Proposition 2.1 (greedy prime-interval construction), Sections 4-6 and
+    Proposition 2.3 (small rejected prime gaps = o(N), replacing Lemma 6.1 CCDN 2020 with an original
+    elementary Jarnik logarithmic-convexity bound), and Proposition 7.1 (sharp sqrt(N) complement
+    bound); formalizes Section 3 Proposition 2.2 and Theorem 1.1 explicitly conditioned on Lemma 3.1
+    (HarmanShortIntervalPrimes) with zero custom axioms.
+- title: 'Old and new problems and results in combinatorial number theory'
+  authors:
+  - Paul Erdos
+  - Ronald L. Graham
+  type: book
+  relationship: formalizes
+  id: https://www.erdosproblems.com/421
+  location: "Monographies de L'Enseignement Mathematique 28 (1980), p. 84"
+  note: >-
+    Original problem formulation asking for a strictly increasing positive integer sequence of natural
+    density 1 with pairwise distinct consecutive-block products.
+- title: 'FormalConjectures ErdosProblems/421.lean'
+  authors:
+  - The Formal Conjectures Authors
+  type: repository
+  relationship: formalizes
+  id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/421.lean
+  location: 'FormalConjectures/ErdosProblems/421.lean & FormalConjecturesForMathlib/Data/Set/Density.lean'
+  note: >-
+    Matches namespace Erdos421, Set.partialDensity, Set.HasDensity, and the existential conclusion of
+    Erdos421.erdos_421 verbatim over stock Mathlib v4.36.0.
+related_formalizations:
+- id: https://github.com/plby/lean-proofs
+  relationship: independent_formalization
+  note: >-
+    Prior non-Palomar community Lean repository tracked by erdosproblems.com; never inspected or
+    consulted during this 100% clean-room formalization built solely from 421-Pratt.pdf and the
+    FormalConjectures specification.
+- id: https://github.com/Animish-Sharma/Erdos/tree/main/421
+  relationship: independent_formalization
+  note: >-
+    Prior non-Palomar community Lean repository referenced in FormalConjectures/ErdosProblems/421.lean;
+    never inspected or consulted during this clean-room formalization.
+status:
+  scope: >-
+    Complete sorry-free, custom-axiom-free, native_decide-free Lean 4.36.0 proof of eight public
+    theorems: (1) unconditional Proposition 2.1 greedy prime-interval sequence construction and
+    consecutive-block product injectivity (prattSeq_strictMono_and_blockProd_injOn), (2) unconditional
+    elementary Jarnik logarithmic-convexity consecutive-product solution bound O(L^2 + Z^(2/3))
+    eliminating Castryck-Cluckers-Dittmann-Nguyen 2020 (jarnik_consecutive_prod_solutions_bound),
+    (3) unconditional Proposition 2.3 small rejected prime gaps O(N^(17/18)) = o(N)
+    (pratt_prop_2_3_small_rejected_prime_gaps_o), (4) Proposition 2.2 large prime gaps = o(N) from
+    HarmanShortIntervalPrimes (pratt_prop_2_2_large_prime_gaps_o), (5) exact FormalConjectures
+    Erdos #421 reduction from HarmanShortIntervalPrimes (erdos_421_of_harman_short_intervals),
+    (6)-(7) sharp unit-exclusion and consecutive-integer counterexample lemmas, and (8) unconditional
+    Proposition 7.1 sharp sqrt(N) complement lower bound (pratt_prop_7_1_complement_sqrt_lower_bound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini
+    framework: Google Antigravity
+    tool_setup: >-
+      Clean-room mathematical synthesis from Pratt's 2026 PDF exposition, 1D implicit-curve
+      Cauchy-Schwarz second-derivative convexity + Jarnik 1926 coprime secant-vector pigeonhole
+      eliminating CCDN 2020, one-step exponent closure at theta = 5/72, Lean 4.36.0 stock-Mathlib
+      fc4f59e577 kernel verification, leanchecker --fresh replay, and compile-time Audit.lean
+      declaration-skeleton parity check.
+fidelity:
+  divergences:
+  - category: scope_restriction
+    description: >-
+      Pratt's proof of Erdos Problem #421 invokes two external theorems not proved in 421-Pratt.pdf:
+      (1) Lemma 6.1 (Castryck-Cluckers-Dittmann-Nguyen 2020 uniform Dimension Growth Conjecture bound
+      on affine curves), which this package eliminates completely and unconditionally via an elementary
+      logarithmic second-derivative convexity and Jarnik secant-slope bound; and (2) Lemma 3.1
+      (Harman 2007, Prime-Detecting Sieves, Theorem 9.2: short-interval primes in [n - n^(1/18), n]
+      for almost all n <= N, relying on Watt's Kloosterman-sum twisted fourth moment of zeta(s) and
+      spectral large-sieve bounds for Maass forms not yet in stock Mathlib). Rather than introducing
+      any custom axiom, Lemma 3.1 is passed cleanly as the explicit hypothesis
+      HarmanShortIntervalPrimes in pratt_prop_2_2_large_prime_gaps_o and
+      erdos_421_of_harman_short_intervals.
+review:
+  status: Author-reviewed and kernel-verified against Lean 4.36.0 and Mathlib fc4f59e577.
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: Erdos421
+  statements:
+  - source: 'K. Pratt (2026), Section 2, Proposition 2.1 (unconditional greedy prime-interval sequence)'
+    lean: Erdos421.prattSeq_strictMono_and_blockProd_injOn
+    module: Solution
+    status: proved
+    note: >-
+      Unconditionally proves StrictMono prattSeq, prattSeq 0 = 2, full prime coverage, and pairwise
+      distinct consecutive-block products on {(u, v) | u <= v}.
+  - source: 'Elementary Jarnik logarithmic-convexity replacement of Pratt Lemma 6.1 & Lemma 6.5 (CCDN 2020)'
+    lean: Erdos421.jarnik_consecutive_prod_solutions_bound
+    module: Solution
+    status: proved
+    note: >-
+      Unconditionally bounds positive integer solutions (x, y) in [1, Z + L] x [1, Z] to
+      prod_{j < L} (x + j) = prod_{j < K} (y + j) (1 <= K < L) by 2 L^2 + 2 (floor((2Z + L)^(1/3)) + 1)^2.
+  - source: 'K. Pratt (2026), Sections 4-6, Proposition 2.3 (small rejected prime gaps = o(N))'
+    lean: Erdos421.pratt_prop_2_3_small_rejected_prime_gaps_o
+    module: Solution
+    status: proved
+    note: >-
+      100% unconditional proof (0 hypotheses, 0 custom axioms) that small rejected prime gaps
+      p_{k+1} - p_k <= p_k^(5/72) contribute O(N^(17/18)) = o(N).
+  - source: 'K. Pratt (2026), Section 3, Proposition 2.2 (large prime gaps = o(N) from Lemma 3.1)'
+    lean: Erdos421.pratt_prop_2_2_large_prime_gaps_o
+    module: Solution
+    status: proved
+    note: >-
+      Proves large prime gaps p_{k+1} - p_k > p_k^(5/72) contribute o(N) from explicit hypothesis
+      HarmanShortIntervalPrimes.
+  - source: 'FormalConjectures ErdosProblems/421.lean (Erdos421.erdos_421 from Harman Lemma 3.1)'
+    lean: Erdos421.erdos_421_of_harman_short_intervals
+    module: Solution
+    status: proved
+    note: >-
+      Derives the exact FormalConjectures Erdos #421 statement witnessed by d = prattSeq from
+      HarmanShortIntervalPrimes with zero custom axioms.
+  - source: 'Forced unit exclusion 1 notin range d for consecutive-block product distinctness'
+    lean: Erdos421.one_not_mem_range_of_blockProd_injOn
+    module: Solution
+    status: proved
+    note: 'Unconditional boundary obstruction (length-1 vs length-2 block collision at 1).'
+  - source: 'Failure of consecutive-integer sequences d_i = i + 1 and d_i = i + 2'
+    lean: Erdos421.identity_and_shifted_sequences_not_blockProd_injOn
+    module: Solution
+    status: proved
+    note: 'Unconditional counterexamples (1 * 2 = 2 and 2 * 3 = 6).'
+  - source: 'K. Pratt (2026), Section 7, Proposition 7.1 (sharp sqrt(N) complement lower bound)'
+    lean: Erdos421.pratt_prop_7_1_complement_sqrt_lower_bound
+    module: Solution
+    status: proved
+    note: >-
+      Unconditionally proves |[1, N] \ range d| >= (floor(sqrt(N)) - 2) / 3 for every product-distinct
+      sequence and >= (1 - eps) sqrt(N) eventually whenever HasDensity (range d) 1.
+acknowledgements: Mathlib, Lean 4, The Formal Conjectures Authors, Paul Erdos, Ronald L. Graham, and Kyle Pratt.
