@@ -12,7 +12,8 @@ project:
     original elementary logarithmic second-derivative convexity and Jarnik secant-slope pigeonhole
     proof (jarnik_consecutive_prod_solutions_bound) that completely eliminates the external uniform
     Dimension Growth Conjecture dependency (Castryck, Cluckers, Dittmann, and Nguyen, Algebra & Number
-    Theory 14, 2020; author-derived elementary simplification, novelty unknown) and yields
+    Theory 14, 2020; elementary simplification derived by Gemini Carbon under Tyler Wildberger's
+    direction, novelty unknown) and yields
     unconditional Proposition 2.3 (small rejected prime gaps contribute
     O(N^(17/18)) = o(N)) as well as unconditional Proposition 7.1 (sharp sqrt(N) complement lower
     bound). Cleanly isolates Harman's short-interval prime theorem in [n - n^(1/18), n] (Lemma 3.1;
@@ -51,7 +52,8 @@ sources:
   note: >-
     Unconditionally formalizes Proposition 2.1 (greedy prime-interval construction), Sections 4-6 and
     Proposition 2.3 (small rejected prime gaps = o(N), replacing Lemma 6.1 CCDN 2020 with an
-    author-derived elementary Jarnik logarithmic-convexity bound; novelty unknown), and Proposition 7.1
+    elementary Jarnik logarithmic-convexity bound derived by Gemini Carbon under Tyler Wildberger's
+    direction; novelty unknown), and Proposition 7.1
     (sharp sqrt(N) complement bound); formalizes Section 3 Proposition 2.2 and Theorem 1.1 explicitly
     conditioned on Lemma 3.1 (HarmanShortIntervalPrimes) with zero custom axioms.
 - title: 'Old and new problems and results in combinatorial number theory'
