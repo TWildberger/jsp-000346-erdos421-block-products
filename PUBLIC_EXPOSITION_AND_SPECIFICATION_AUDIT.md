@@ -1,5 +1,7 @@
 # Clean-Room Public Exposition & Specification Audit — `JSP-000346` (`Erdős Problem #421`)
 
+**Authors:** Tyler Wildberger (ORCID: `0009-0004-8896-0539`) & Anugya Sood (Department of Philosophy, The Hebrew University of Jerusalem; ORCID: `0009-0007-0497-5998`)
+
 ## 1. Clean-Room Provenance Attestation
 
 This formalization was constructed **100% from scratch in a clean room** over stock `Mathlib` (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`) on `leanprover/lean4:v4.36.0`, consulting exclusively:

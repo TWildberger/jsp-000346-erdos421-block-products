@@ -1,6 +1,6 @@
 # Erdős Problem #421 (`JSP-000346`): Pratt's Greedy Prime-Interval Construction & Elementary Jarník-Convexity Curve Bound in Lean `4.36.0`
 
-**Author:** Tyler Wildberger (ORCID `0009-0004-8896-0539`)  
+**Authors:** Tyler Wildberger (ORCID `0009-0004-8896-0539`) & Anugya Sood (Department of Philosophy, The Hebrew University of Jerusalem; ORCID `0009-0007-0497-5998`)  
 **License:** Apache-2.0 (`Palomar v0.4`)  
 **Toolchain & Dependencies:** `leanprover/lean4:v4.36.0` · Stock `Mathlib` (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`)  
 **Axiom Footprint:** `[propext, Classical.choice, Quot.sound]` exclusively (`0` `sorry` in `Solution.lean`, `0` custom axioms, `0` `native_decide`)

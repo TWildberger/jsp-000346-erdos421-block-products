@@ -1,6 +1,6 @@
 /-
 Copyright 2025 The Formal Conjectures Authors (original `Erdos421` & `Set.HasDensity` spec);
-2026 Tyler Wildberger (stock-Mathlib Palomar `v0.4` formalization for `JSP-000346`).
+2026 Tyler Wildberger and Anugya Sood (stock-Mathlib Palomar `v0.4` formalization for `JSP-000346`).
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.

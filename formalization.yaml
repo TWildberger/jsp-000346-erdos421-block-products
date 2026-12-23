@@ -12,16 +12,25 @@ project:
     original elementary logarithmic second-derivative convexity and Jarnik secant-slope pigeonhole
     proof (jarnik_consecutive_prod_solutions_bound) that completely eliminates the external uniform
     Dimension Growth Conjecture dependency (Castryck, Cluckers, Dittmann, and Nguyen, Algebra & Number
-    Theory 14, 2020) and yields unconditional Proposition 2.3 (small rejected prime gaps contribute
+    Theory 14, 2020; author-derived elementary simplification, novelty unknown) and yields
+    unconditional Proposition 2.3 (small rejected prime gaps contribute
     O(N^(17/18)) = o(N)) as well as unconditional Proposition 7.1 (sharp sqrt(N) complement lower
     bound). Cleanly isolates Harman's short-interval prime theorem in [n - n^(1/18), n] (Lemma 3.1;
     Harman 2007, Theorem 9.2) as the sole explicit hypothesis HarmanShortIntervalPrimes with zero
     custom axioms to derive Proposition 2.2 and the exact FormalConjectures Erdos #421 statement.
   authors:
-  - Tyler Wildberger
+  - name: Tyler Wildberger
+    orcid: 0009-0004-8896-0539
+    github: TWildberger
+  - name: Anugya Sood
+    orcid: 0009-0007-0497-5998
   license: Apache-2.0
   responsible_maintainers:
-  - Tyler Wildberger
+  - name: Tyler Wildberger
+    orcid: 0009-0004-8896-0539
+    github: TWildberger
+  - name: Anugya Sood
+    orcid: 0009-0007-0497-5998
 classification:
   arxiv:
   - math.NT
@@ -35,49 +44,46 @@ sources:
 - title: 'A "digested" proof of Erdos Problem #421'
   authors:
   - Kyle Pratt
-  type: preprint
+  type: paper
   relationship: formalizes
   id: https://www.erdosproblems.com/static/421-Pratt.pdf
   location: 'erdosproblems.com static exposition (2026), Sections 1-7'
   note: >-
     Unconditionally formalizes Proposition 2.1 (greedy prime-interval construction), Sections 4-6 and
-    Proposition 2.3 (small rejected prime gaps = o(N), replacing Lemma 6.1 CCDN 2020 with an original
-    elementary Jarnik logarithmic-convexity bound), and Proposition 7.1 (sharp sqrt(N) complement
-    bound); formalizes Section 3 Proposition 2.2 and Theorem 1.1 explicitly conditioned on Lemma 3.1
-    (HarmanShortIntervalPrimes) with zero custom axioms.
+    Proposition 2.3 (small rejected prime gaps = o(N), replacing Lemma 6.1 CCDN 2020 with an
+    author-derived elementary Jarnik logarithmic-convexity bound; novelty unknown), and Proposition 7.1
+    (sharp sqrt(N) complement bound); formalizes Section 3 Proposition 2.2 and Theorem 1.1 explicitly
+    conditioned on Lemma 3.1 (HarmanShortIntervalPrimes) with zero custom axioms.
 - title: 'Old and new problems and results in combinatorial number theory'
   authors:
   - Paul Erdos
   - Ronald L. Graham
   type: book
-  relationship: formalizes
+  relationship: background
   id: https://www.erdosproblems.com/421
   location: "Monographies de L'Enseignement Mathematique 28 (1980), p. 84"
   note: >-
     Original problem formulation asking for a strictly increasing positive integer sequence of natural
     density 1 with pairwise distinct consecutive-block products.
-- title: 'FormalConjectures ErdosProblems/421.lean'
+- title: 'Prime-Detecting Sieves'
   authors:
-  - The Formal Conjectures Authors
-  type: repository
-  relationship: formalizes
-  id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/421.lean
-  location: 'FormalConjectures/ErdosProblems/421.lean & FormalConjecturesForMathlib/Data/Set/Density.lean'
+  - Glyn Harman
+  type: book
+  relationship: background
+  id: https://isbnsearch.org/isbn/9780691124377
+  location: 'London Mathematical Society Monographs 33, Princeton University Press (2007), Theorem 9.2'
   note: >-
-    Matches namespace Erdos421, Set.partialDensity, Set.HasDensity, and the existential conclusion of
-    Erdos421.erdos_421 verbatim over stock Mathlib v4.36.0.
+    Supplies the short-interval prime theorem in [n - n^(1/18), n] for almost all n <= N (cited as
+    Lemma 3.1 in Pratt 2026), isolated here as the explicit hypothesis HarmanShortIntervalPrimes.
 related_formalizations:
-- id: https://github.com/plby/lean-proofs
-  relationship: independent_formalization
+- id: https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/421.lean
+  relationship: aligns_with
   note: >-
-    Prior non-Palomar community Lean repository tracked by erdosproblems.com; never inspected or
-    consulted during this 100% clean-room formalization built solely from 421-Pratt.pdf and the
-    FormalConjectures specification.
-- id: https://github.com/Animish-Sharma/Erdos/tree/main/421
-  relationship: independent_formalization
-  note: >-
-    Prior non-Palomar community Lean repository referenced in FormalConjectures/ErdosProblems/421.lean;
-    never inspected or consulted during this clean-room formalization.
+    Copies Set.partialDensity and Set.HasDensity verbatim from
+    FormalConjecturesForMathlib/Data/Set/Density.lean and proves the exact existential conclusion of
+    Erdos421.erdos_421 conditioned explicitly on HarmanShortIntervalPrimes in
+    erdos_421_of_harman_short_intervals (100% clean-room formalization developed independently from
+    421-Pratt.pdf without inspecting plby/lean-proofs or Animish-Sharma/Erdos).
 status:
   scope: >-
     Complete sorry-free, custom-axiom-free, native_decide-free Lean 4.36.0 proof of eight public
@@ -101,32 +107,38 @@ automation:
   methods:
   - method: agent
     models:
-    - Gemini
+    - Gemini Carbon
     framework: Google Antigravity
     tool_setup: >-
-      Clean-room mathematical synthesis from Pratt's 2026 PDF exposition, 1D implicit-curve
-      Cauchy-Schwarz second-derivative convexity + Jarnik 1926 coprime secant-vector pigeonhole
-      eliminating CCDN 2020, one-step exponent closure at theta = 5/72, Lean 4.36.0 stock-Mathlib
-      fc4f59e577 kernel verification, leanchecker --fresh replay, and compile-time Audit.lean
-      declaration-skeleton parity check.
+      Under Tyler Wildberger's direction, Gemini Carbon (running in Google Antigravity) derived the
+      1D implicit-curve Cauchy-Schwarz second-derivative convexity + Jarnik 1926 coprime secant-vector
+      pigeonhole proof eliminating CCDN 2020, drafted and iteratively debugged Erdos421Proofs/*.lean
+      and Solution.lean over stock Mathlib v4.36.0, and executed compile-time Audit.lean axiom and
+      declaration-skeleton parity checks and external leanchecker --fresh Solution replay.
 fidelity:
   divergences:
-  - category: scope_restriction
-    description: >-
+  - kind: scope_restriction
+    location: Challenge.lean
+    note: >-
       Pratt's proof of Erdos Problem #421 invokes two external theorems not proved in 421-Pratt.pdf:
       (1) Lemma 6.1 (Castryck-Cluckers-Dittmann-Nguyen 2020 uniform Dimension Growth Conjecture bound
       on affine curves), which this package eliminates completely and unconditionally via an elementary
-      logarithmic second-derivative convexity and Jarnik secant-slope bound; and (2) Lemma 3.1
-      (Harman 2007, Prime-Detecting Sieves, Theorem 9.2: short-interval primes in [n - n^(1/18), n]
-      for almost all n <= N, relying on Watt's Kloosterman-sum twisted fourth moment of zeta(s) and
-      spectral large-sieve bounds for Maass forms not yet in stock Mathlib). Rather than introducing
-      any custom axiom, Lemma 3.1 is passed cleanly as the explicit hypothesis
-      HarmanShortIntervalPrimes in pratt_prop_2_2_large_prime_gaps_o and
+      logarithmic second-derivative convexity and Jarnik secant-slope bound (novelty unknown); and
+      (2) Lemma 3.1 (Harman 2007, Prime-Detecting Sieves, Theorem 9.2: short-interval primes in
+      [n - n^(1/18), n] for almost all n <= N, relying on Watt's Kloosterman-sum twisted fourth
+      moment of zeta(s) and spectral large-sieve bounds for Maass forms not yet in stock Mathlib).
+      Rather than introducing any custom axiom, Lemma 3.1 is passed cleanly as the explicit
+      hypothesis HarmanShortIntervalPrimes in pratt_prop_2_2_large_prime_gaps_o and
       erdos_421_of_harman_short_intervals.
 review:
-  status: Author-reviewed and kernel-verified against Lean 4.36.0 and Mathlib fc4f59e577.
+  status: >-
+    Tyler Wildberger and Anugya Sood reviewed the mathematical problem statements, proof accounts,
+    scope-transparent HarmanShortIntervalPrimes hypothesis isolation, and public exposition, and
+    inspected the compile-time Audit.lean axiom and declaration-skeleton parity checks and external
+    leanchecker --fresh Solution replay executed by Gemini Carbon.
   reviewers:
   - Tyler Wildberger
+  - Anugya Sood (The Hebrew University of Jerusalem)
 alignment:
   namespace: Erdos421
   statements:
@@ -182,4 +194,7 @@ alignment:
     note: >-
       Unconditionally proves |[1, N] \ range d| >= (floor(sqrt(N)) - 2) / 3 for every product-distinct
       sequence and >= (1 - eps) sqrt(N) eventually whenever HasDensity (range d) 1.
-acknowledgements: Mathlib, Lean 4, The Formal Conjectures Authors, Paul Erdos, Ronald L. Graham, and Kyle Pratt.
+acknowledgements: >-
+  This research was supported by the Israel Science Foundation within the MAPATZ program
+  (Grant No. 399/23). We also thank Mathlib, Lean 4, The Formal Conjectures Authors, Paul Erdős,
+  Ronald L. Graham, Glyn Harman, and Kyle Pratt.

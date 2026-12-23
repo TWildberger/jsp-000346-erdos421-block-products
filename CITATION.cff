@@ -7,7 +7,11 @@ authors:
   - given-names: Tyler
     family-names: Wildberger
     orcid: "https://orcid.org/0009-0004-8896-0539"
-repository-code: "https://github.com/TWildberger/erdos-421-block-products-lean"
+  - given-names: Anugya
+    family-names: Sood
+    affiliation: "Department of Philosophy, The Hebrew University of Jerusalem"
+    orcid: "https://orcid.org/0009-0007-0497-5998"
+repository-code: "https://github.com/TWildberger/jsp-000346-erdos421-block-products"
 keywords:
   - Lean 4
   - Mathlib
